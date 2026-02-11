@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bạn đang ở đâu trên hành trình yêu thương mà không đánh rơi chính mình?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #C41E3A;
+            --red-dark: #9E1830;
+            --black: #1a1a1a;
+            --white: #faf9f7;
+            --gray-light: #f5f4f2;
+            --gray: #6b6b6b;
+            --gray-dark: #3a3a3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.7;
+            font-weight: 400;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-blend-mode: overlay;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-top: 20px;
+        }
+
+        .header-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 5vw, 36px);
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--black);
+            margin-bottom: 20px;
+        }
+
+        .header-intro {
+            font-size: 15px;
+            color: var(--gray);
+            max-width: 520px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Progress */
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-bar {
+            height: 3px;
+            background: var(--gray-light);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--red);
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: white;
+            border-radius: 2px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.06);
+            display: none;
+        }
+
+        .question-card.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--red);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.5;
+            margin-bottom: 28px;
+            color: var(--black);
+        }
+
+        .question-text em {
+            font-style: italic;
+            color: var(--gray-dark);
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: block;
+            padding: 16px 20px;
+            background: var(--gray-light);
+            border: 1px solid transparent;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--gray-dark);
+        }
+
+        .option:hover {
+            background: white;
+            border-color: var(--gray);
+        }
+
+        .option.selected {
+            background: white;
+            border-color: var(--red);
+            color: var(--black);
+        }
+
+        .option-label {
+            font-weight: 500;
+            color: var(--black);
+            margin-right: 4px;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .btn {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 12px 28px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gray);
+        }
+
+        .btn-secondary:hover {
+            color: var(--black);
+        }
+
+        .btn-primary {
+            background: var(--black);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--red-dark);
+        }
+
+        .btn-primary:disabled {
+            background: var(--gray-light);
+            color: var(--gray);
+            cursor: not-allowed;
+        }
+
+        /* Intro Screen */
+        .intro-screen {
+            text-align: center;
+            padding: 32px 20px;
+        }
+
+        .intro-screen h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 5vw, 32px);
+            font-weight: 600;
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .intro-text {
+            font-size: 15px;
+            color: var(--gray-dark);
+            max-width: 480px;
+            margin: 0 auto 24px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .intro-meta {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 32px;
+        }
+
+        .btn-start {
+            background: var(--red);
+            color: white;
+            font-size: 15px;
+            padding: 16px 48px;
+        }
+
+        .btn-start:hover {
+            background: var(--red-dark);
+        }
+
+        /* Result Screen */
+        .result-screen {
+            display: none;
+        }
+
+        .result-screen.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .result-tag {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .result-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 7vw, 48px);
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 8px;
+        }
+
+        .result-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--gray);
+        }
+
+        .result-content {
+            background: white;
+            padding: 40px 32px;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .result-content p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--gray-dark);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .result-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-content p strong {
+            color: var(--black);
+            font-weight: 500;
+        }
+
+        .result-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--black);
+            padding: 28px 0;
+            border-top: 1px solid var(--gray-light);
+            border-bottom: 1px solid var(--gray-light);
+            margin: 32px 0;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .result-note {
+            background: var(--gray-light);
+            padding: 24px;
+            border-radius: 2px;
+            margin-top: 32px;
+        }
+
+        .result-note-title {
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .result-note p {
+            font-size: 14px;
+            color: var(--gray-dark);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-style: italic;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* Restart */
+        .btn-restart {
+            display: inline-block;
+            margin-top: 32px;
+            font-size: 14px;
+            color: var(--gray);
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+
+        .btn-restart:hover {
+            color: var(--black);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px 16px 60px;
+            }
+
+            .question-card {
+                padding: 24px 20px;
+            }
+
+            .result-content {
+                padding: 28px 20px;
+            }
+
+            .option {
+                padding: 14px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <span class="header-tag">Premium Talk: Love & Boundaries</span>
+            <h1>Bạn "dám mất lòng" đến mức nào?</h1>
+            <p class="header-intro">Yêu thương ai đó không có nghĩa là phải luôn làm họ vui. Nhưng ranh giới đó, không phải ai cũng dám vạch ra.</p>
+        </header>
+
+        <!-- Intro Screen -->
+        <div class="intro-screen" id="introScreen">
+            <h2>Bài test này không đo bạn tốt hay xấu</h2>
+            <p class="intro-text">
+                Nó chỉ giúp bạn nhìn ra mình đang đứng ở đâu giữa hai thái cực: giữ hòa khí bằng mọi giá, hay dám nói ra điều mình cần dù biết người kia có thể không vui.
+            </p>
+            <p class="intro-meta">15 câu hỏi · Khoảng 5 phút · Trả lời bằng trực giác</p>
+            <button class="btn btn-start" onclick="startTest()">Bắt đầu</button>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-container" id="progressContainer" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text"><span id="currentQ">1</span> / 15</div>
+        </div>
+
+        <!-- Questions -->
+        <div id="questionsContainer"></div>
+
+        <!-- Result Screen -->
+        <div class="result-screen" id="resultScreen">
+            <div class="result-header">
+                <span class="result-tag">Dựa trên kết quả, bạn đang ở giai đoạn</span>
+                <h2 class="result-title" id="resultTitle"></h2>
+                <p class="result-tagline" id="resultTagline"></p>
+            </div>
+            <div class="result-content" id="resultContent"></div>
+            <div style="text-align: center;">
+                <button class="btn-restart" onclick="restartTest()">Làm lại từ đầu</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer" id="footer" style="display: none;">
+            <p class="footer-logo">Premium Talk: Love & Boundaries</p>
+            <p class="footer-text">Một dự án của No More Becoming</p>
+        </footer>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                text: "Người thân nhờ bạn một việc vào đúng lúc bạn đang rất cần nghỉ ngơi. Bạn:",
+                options: [
+                    { label: "A", text: "Giúp ngay, không nghĩ gì nhiều — giúp được thì giúp thôi", type: "A" },
+                    { label: "B", text: "Giúp, nhưng trong lòng thấy mệt mỏi và hơi bực dù không nói ra", type: "B" },
+                    { label: "C", text: "Từ chối, nhưng sau đó cứ nghĩ mãi không biết họ có giận không", type: "C" },
+                    { label: "D", text: "Nói rõ mình đang cần nghỉ và đề nghị hỗ trợ vào lúc khác", type: "D" }
+                ]
+            },
+            {
+                id: 2,
+                text: "Khi ai đó hỏi <em>\"Em muốn ăn gì?\"</em>, bạn thường:",
+                options: [
+                    { label: "A", text: "\"Gì cũng được\" — và thực sự thấy gì cũng được", type: "A" },
+                    { label: "B", text: "\"Gì cũng được\" — nhưng thực ra có món không muốn ăn, chỉ là ngại nói", type: "B" },
+                    { label: "C", text: "Nói ra món mình muốn, nhưng nếu họ tỏ vẻ không thích thì đổi ý ngay", type: "C" },
+                    { label: "D", text: "Nói ra món mình muốn và thoải mái thương lượng nếu hai bên khác nhau", type: "D" }
+                ]
+            },
+            {
+                id: 3,
+                text: "Bạn đã có kế hoạch cuối tuần cho riêng mình. Người yêu muốn bạn đi cùng họ đến một sự kiện gia đình. Bạn:",
+                options: [
+                    { label: "A", text: "Đi thôi, kế hoạch của mình có gì đâu mà quan trọng", type: "A" },
+                    { label: "B", text: "Đi, nhưng trong lòng tiếc kế hoạch của mình và hơi khó chịu cả ngày", type: "B" },
+                    { label: "C", text: "Nói mình đã có kế hoạch, nhưng nếu họ tỏ ra thất vọng thì bạn lại đi", type: "C" },
+                    { label: "D", text: "Nói rõ mình đã có kế hoạch và cùng tìm cách sắp xếp cho cả hai", type: "D" }
+                ]
+            },
+            {
+                id: 4,
+                text: "Mẹ gọi điện mỗi ngày và hỏi rất nhiều về cuộc sống của bạn. Bạn thấy hơi ngột ngạt nhưng biết mẹ làm vì lo lắng. Bạn:",
+                options: [
+                    { label: "A", text: "Nghe và trả lời đầy đủ — đó là cách mẹ thể hiện tình thương mà", type: "A" },
+                    { label: "B", text: "Nghe nhưng trả lời qua loa, hoặc thỉnh thoảng \"quên\" nghe máy", type: "B" },
+                    { label: "C", text: "Đã thử nói \"con bận\", nhưng mẹ tỏ ra buồn nên bạn lại thôi", type: "C" },
+                    { label: "D", text: "Nói chuyện thẳng thắn về tần suất và cách liên lạc phù hợp hơn cho cả hai", type: "D" }
+                ]
+            },
+            {
+                id: 5,
+                text: "Sếp giao thêm việc gấp vào chiều thứ Sáu. Bạn đã có kế hoạch riêng và biết mình không nên nhận. Bạn:",
+                options: [
+                    { label: "A", text: "Nhận luôn, công việc thì phải linh hoạt", type: "A" },
+                    { label: "B", text: "Nhận, về nhà thấy mệt và cáu gắt với người thân dù họ không liên quan", type: "B" },
+                    { label: "C", text: "Cố giải thích hoàn cảnh, nhưng cuối cùng vẫn nhận vì không muốn căng thẳng", type: "C" },
+                    { label: "D", text: "Từ chối hoặc thương lượng deadline, dù biết sếp có thể không hài lòng", type: "D" }
+                ]
+            },
+            {
+                id: 6,
+                text: "Người yêu muốn biết bạn đang ở đâu, nhắn tin với ai, làm gì. Họ nói đó là vì yêu. Bạn:",
+                options: [
+                    { label: "A", text: "Kể hết, thấy bình thường — yêu nhau thì chia sẻ thôi", type: "A" },
+                    { label: "B", text: "Kể, nhưng dần dần cảm thấy mình không còn không gian riêng", type: "B" },
+                    { label: "C", text: "Từng nói mình cần không gian, nhưng họ tỏ ra buồn nên bạn thôi", type: "C" },
+                    { label: "D", text: "Nói rõ đâu là phần bạn sẵn sàng chia sẻ, đâu là không gian riêng bạn cần giữ", type: "D" }
+                ]
+            },
+            {
+                id: 7,
+                text: "Một người bạn thân hay nhờ vả bạn vì <em>\"chỉ tin tưởng mày thôi\"</em>. Tần suất ngày càng nhiều. Bạn:",
+                options: [
+                    { label: "A", text: "Vẫn giúp, bạn bè thì phải giúp nhau chứ", type: "A" },
+                    { label: "B", text: "Vẫn giúp, nhưng không còn thực tâm — làm cho xong rồi thấy kiệt sức", type: "B" },
+                    { label: "C", text: "Từ chối một lần, rồi thấy áy náy nên lần sau giúp gấp đôi để bù", type: "C" },
+                    { label: "D", text: "Nói thẳng với bạn về giới hạn của mình và vẫn giữ được mối quan hệ", type: "D" }
+                ]
+            },
+            {
+                id: 8,
+                text: "Trong một cuộc họp hoặc tụ họp gia đình, ai đó nói điều khiến bạn khó chịu. Bạn:",
+                options: [
+                    { label: "A", text: "Không để ý lắm, chắc họ không cố ý", type: "A" },
+                    { label: "B", text: "Im lặng, nhưng về nhà cứ nghĩ mãi về chuyện đó", type: "B" },
+                    { label: "C", text: "Định nói lại nhưng sợ làm không khí căng thẳng nên thôi", type: "C" },
+                    { label: "D", text: "Nói ra suy nghĩ của mình một cách bình tĩnh, không để qua ngày", type: "D" }
+                ]
+            },
+            {
+                id: 9,
+                text: "Bạn tự đặt ra một ranh giới cho bản thân (ví dụ: không làm việc sau 9h tối). Nhưng khi có việc phát sinh:",
+                options: [
+                    { label: "A", text: "Làm thôi, ranh giới gì cũng phải linh hoạt", type: "A" },
+                    { label: "B", text: "Phá vỡ ranh giới rồi tự trách mình yếu đuối", type: "B" },
+                    { label: "C", text: "Cố giữ, nhưng cảm thấy ích kỷ khi từ chối người khác", type: "C" },
+                    { label: "D", text: "Giữ được và chấp nhận rằng không phải ai cũng hài lòng với điều đó", type: "D" }
+                ]
+            },
+            {
+                id: 10,
+                text: "Khi ai đó vượt qua giới hạn của bạn, phản ứng thường gặp nhất là:",
+                options: [
+                    { label: "A", text: "Không nhận ra đó là \"vượt giới hạn\" — mọi thứ có vẻ bình thường", type: "A" },
+                    { label: "B", text: "Nhận ra, nhưng không nói gì — chỉ âm thầm khó chịu hoặc xa cách dần", type: "B" },
+                    { label: "C", text: "Chịu đựng một thời gian dài rồi bùng nổ, sau đó hối hận", type: "C" },
+                    { label: "D", text: "Nói ra ngay hoặc sớm, trước khi sự khó chịu tích tụ", type: "D" }
+                ]
+            },
+            {
+                id: 11,
+                text: "Dấu hiệu nào bạn thường gặp khi đang ở trong một mối quan hệ mà bạn nhượng bộ quá nhiều?",
+                options: [
+                    { label: "A", text: "Không có dấu hiệu gì đặc biệt, mọi thứ vẫn ổn", type: "A" },
+                    { label: "B", text: "Mệt mỏi, khó ngủ, hay cáu gắt với người không liên quan", type: "B" },
+                    { label: "C", text: "Một ngày bạn bùng nổ vì một chuyện rất nhỏ", type: "C" },
+                    { label: "D", text: "Bạn nhận ra sớm và điều chỉnh trước khi mọi thứ tích tụ", type: "D" }
+                ]
+            },
+            {
+                id: 12,
+                text: "Câu nào bạn hay tự nhủ nhất?",
+                options: [
+                    { label: "A", text: "\"Mình không có vấn đề gì, tại sao phải phức tạp hóa?\"", type: "A" },
+                    { label: "B", text: "\"Thôi kệ, nói ra cũng chẳng thay đổi được gì\"", type: "B" },
+                    { label: "C", text: "\"Lần này nữa thôi, lần sau mình sẽ nói\"", type: "C" },
+                    { label: "D", text: "\"Mình có quyền nói ra điều mình cần\"", type: "D" }
+                ]
+            },
+            {
+                id: 13,
+                text: "Khi nghĩ về mối quan hệ khiến bạn khó đặt ranh giới nhất, cảm giác nào mạnh nhất?",
+                options: [
+                    { label: "A", text: "Không có cảm giác gì đặc biệt — mọi thứ bình thường", type: "A" },
+                    { label: "B", text: "Mệt mỏi hoặc trống rỗng — như đang gánh một thứ vô hình", type: "B" },
+                    { label: "C", text: "Bực bội hoặc bất lực — vì biết mà không làm được", type: "C" },
+                    { label: "D", text: "Rõ ràng về điều mình cần, dù đôi khi vẫn khó nói ra", type: "D" }
+                ]
+            },
+            {
+                id: 14,
+                text: "Điều gì khiến bạn khó nói \"không\" nhất?",
+                options: [
+                    { label: "A", text: "Mình không thấy cần nói \"không\" — giúp được thì giúp thôi", type: "A" },
+                    { label: "B", text: "Sợ họ buồn, thất vọng, hoặc nghĩ mình là người xấu", type: "B" },
+                    { label: "C", text: "Sợ nói ra rồi mất họ, hoặc mọi thứ sẽ căng thẳng", type: "C" },
+                    { label: "D", text: "Đôi khi vẫn khó, nhưng mình biết đó là điều cần làm", type: "D" }
+                ]
+            },
+            {
+                id: 15,
+                text: "Câu nào mô tả đúng nhất vị trí của bạn lúc này?",
+                options: [
+                    { label: "A", text: "\"Mình không hiểu lắm về ranh giới, mình thấy mình vẫn ổn\"", type: "A" },
+                    { label: "B", text: "\"Mình biết mình đang mất ranh giới, nhưng không biết làm sao\"", type: "B" },
+                    { label: "C", text: "\"Mình đang cố đặt ranh giới, nhưng cứ tiến rồi lại lùi\"", type: "C" },
+                    { label: "D", text: "\"Mình đang học cách giữ ranh giới, dù không phải lúc nào cũng dễ\"", type: "D" }
+                ]
+            }
+        ];
+
+        const results = {
+            A: {
+                title: "Nước chảy theo dòng",
+                tagline: "Câu cửa miệng của bạn: \"Gì cũng được\"",
+                content: `
+                    <p>Bạn là người mà ai cũng thích ở bên. Dễ chịu, không làm khó ai, không đòi hỏi gì nhiều. Hỏi bạn muốn ăn gì, bạn bảo gì cũng được. Hỏi bạn muốn đi đâu, bạn bảo đâu cũng được. Hỏi bạn nghĩ sao, bạn bảo sao cũng được.</p>
+                    
+                    <p>Có thể bạn nghĩ đó là sự dễ tính. Có thể bạn thấy mình vẫn ổn, cuộc sống vẫn trôi, các mối quan hệ vẫn êm đẹp. Chẳng có vấn đề gì cần giải quyết.</p>
+                    
+                    <p>Nhưng có một câu hỏi mà bạn hiếm khi tự hỏi: <strong>\"Mình thực sự muốn gì?\"</strong></p>
+                    
+                    <p>Và nếu ngồi lại thật lâu với câu hỏi đó, có thể bạn sẽ nhận ra mình không có câu trả lời. Không phải vì bạn không có mong muốn. Mà vì bạn đã quen với việc gạt mong muốn của mình sang một bên từ rất lâu rồi.</p>
+                    
+                    <p>Có thể từ nhỏ, ý kiến của bạn không được hỏi đến. Có thể bạn lớn lên trong một gia đình mà sự ngoan ngoãn được tưởng thưởng, còn sự đòi hỏi bị coi là ích kỷ. Có thể bạn từng thử có chính kiến và nhận lại sự phật ý, nên bạn học cách không có chính kiến nữa cho an toàn.</p>
+                    
+                    <p>Lâu dần, điều đó trở thành bản năng. Bạn hòa tan vào những người xung quanh, trở thành người mà ai cũng cần, ai cũng thích. Bạn cho đi liên tục, chiều theo liên tục, và cảm thấy đó là cách mình yêu thương.</p>
+                    
+                    <p>Nhưng những người yêu thương bạn thật sự có thể đang cảm thấy một khoảng trống kỳ lạ. Họ ở bên bạn, nhưng không thực sự biết bạn là ai. Họ hỏi bạn muốn gì và luôn nhận được câu \"gì cũng được\". Họ muốn yêu thương bạn đúng cách, nhưng bạn chưa bao giờ cho họ biết cách nào là đúng.</p>
+                    
+                    <p>Cái giá của việc này thường không đến ngay. Nó đến từ từ, âm thầm, có thể vào một buổi sáng ở tuổi ba mươi, bốn mươi, hay năm mươi. Bạn nhìn lại cuộc đời mình và tự hỏi: \"Mình đã sống vì điều gì?\" Bạn đã làm con ngoan, làm vợ chồng tốt, làm nhân viên chăm chỉ. Bạn đã làm rất nhiều thứ cho rất nhiều người. Nhưng có bao nhiêu trong số đó là điều bạn thực sự muốn?</p>
+                    
+                    <p>Sự trống rỗng đó không ồn ào. Nó đến rất nhẹ, rất chậm. Và khi bạn nhận ra, có thể bạn đã ở rất xa chính mình.</p>
+                    
+                    <p>Nhưng tin tốt là: hành trình quay về có thể bắt đầu từ một câu hỏi rất nhỏ. Lần tới khi ai đó hỏi bạn muốn gì, thay vì trả lời ngay \"gì cũng được\", hãy dừng lại một giây. Chỉ một giây thôi. Và tự hỏi: \"Mình có thực sự muốn điều này không?\"</p>
+                    
+                    <p>Không cần trả lời ngay. Chỉ cần bắt đầu hỏi.</p>
+                    
+                    <div class="result-note">
+                        <p class="result-note-title">Trong buổi talk, hãy chú ý đến:</p>
+                        <p>Phần giải thích vì sao câu hỏi \"mình cần gì\" lại khó trả lời đến vậy, và những chia sẻ về cách bắt đầu nhận ra nhu cầu của bản thân.</p>
+                    </div>
+                `
+            },
+            B: {
+                title: "Nín thở qua sông",
+                tagline: "Câu cửa miệng của bạn: \"Không sao đâu\"",
+                content: `
+                    <p>Bạn đã nhận ra mình không ổn. Bạn cảm nhận được có điều gì đó đang chạm đến giới hạn của mình. Có thể là cách ai đó nói chuyện với bạn. Có thể là những yêu cầu liên tục mà bạn không thể từ chối. Có thể là cảm giác mệt mỏi kỳ lạ sau mỗi lần gặp một người nào đó.</p>
+                    
+                    <p>Bạn biết. Nhưng bạn không nói.</p>
+                    
+                    <p>Bạn chọn nuốt ngược vào trong. Chịu thêm một chút. Nín thở thêm một đoạn. Bạn tự nhủ rằng mọi chuyện rồi sẽ qua, rằng nói ra chỉ thêm rắc rối, rằng mình vẫn chịu được.</p>
+                    
+                    <p>Ba chữ <strong>\"không sao đâu\"</strong> trở thành câu nói quen thuộc nhất của bạn. Bạn nói nó nhiều đến mức đôi khi chính bạn cũng gần như tin vào điều đó.</p>
+                    
+                    <p>Nhưng cơ thể bạn thì không tin. Những đêm khó ngủ, nằm nghĩ miên man về những chuyện đã qua. Những cơn cáu gắt vô cớ với người chẳng liên quan gì. Cảm giác mệt mỏi triền miên dù không làm gì nặng nhọc. Và đặc biệt là cảm giác không còn muốn gặp người mà đáng ra bạn yêu thương.</p>
+                    
+                    <p>Bạn rút lui dần. Âm thầm. Nhẹ nhàng đến mức người kia có thể không nhận ra bạn đang rời đi. Mối quan hệ chết dần trong im lặng, không phải bằng một cuộc cãi vã lớn, mà bằng hàng trăm lần bạn nói \"không sao\" trong khi rất sao.</p>
+                    
+                    <p>Vì sao bạn không nói? Có lẽ vì bạn sợ nói ra sẽ mất họ. Sợ bị coi là người khó tính, hay đòi hỏi. Sợ nếu mình đặt ra yêu cầu, họ sẽ thấy mình phiền phức và bỏ đi. Nên im lặng có vẻ an toàn hơn.</p>
+                    
+                    <p>Nhưng có một điều bạn chưa nhìn thấy: sự im lặng của bạn không bảo vệ mối quan hệ. Nó đang từ từ giết chết mối quan hệ, chỉ là theo cách chậm hơn và cô đơn hơn.</p>
+                    
+                    <p>Bạn ở cạnh họ, nhưng họ không thực sự biết bạn đang nghĩ gì, cảm thấy gì, cần gì. Họ yêu một phiên bản của bạn, phiên bản luôn gật đầu và nói \"không sao đâu\". Nhưng đó có phải là bạn thật không? Và nếu họ chỉ ở lại khi bạn giấu đi những điều mình thật sự cảm thấy, thì họ đang yêu ai?</p>
+                    
+                    <p>Nín thở qua sông thì cũng qua được. Nhưng bạn đã bao giờ tự hỏi mình còn bao nhiêu con sông nữa để qua như thế? Và khi sang đến bờ bên kia, bạn còn lại bao nhiêu hơi thở?</p>
+                    
+                    <div class="result-quote">
+                        Nói ra không có nghĩa là phá vỡ. Nói ra là cho người kia cơ hội được yêu thương bạn đúng cách.
+                    </div>
+                    
+                    <p>Và nếu họ không thể chấp nhận con người thật của bạn, có lẽ đó không phải mối quan hệ đáng để bạn nín thở.</p>
+                    
+                    <div class="result-note">
+                        <p class="result-note-title">Trong buổi talk, hãy chú ý đến:</p>
+                        <p>Phần giải thích vì sao bạn chọn im lặng thay vì nói ra, và phần thực hành cách nói ra điều mình cần mà không gây tổn thương.</p>
+                    </div>
+                `
+            },
+            C: {
+                title: "Trời lặng trước cơn giông",
+                tagline: "Câu cửa miệng của bạn: \"Lần này nữa thôi\"",
+                content: `
+                    <p>Bạn là người chịu đựng giỏi. Rất giỏi. Bạn có thể nuốt vào một lần, hai lần, mười lần, một trăm lần. Mỗi lần có điều gì đó khiến bạn khó chịu, bạn tự nhủ: \"Thôi, lần này nữa thôi. Lần sau mình sẽ nói.\"</p>
+                    
+                    <p>Nhưng lần sau không bao giờ đến theo cách bạn tưởng tượng.</p>
+                    
+                    <p>Nó đến vào một ngày bình thường, vì một chuyện rất nhỏ. Có thể chỉ là một câu nói, một ánh mắt, một việc không đáng. Và bạn bùng nổ. Những điều bạn đã nuốt vào suốt bao lâu nay trào ra cùng một lúc. Bạn nói những điều mình không định nói. Bạn làm tổn thương cả những người không đáng bị tổn thương.</p>
+                    
+                    <p>Rồi cơn giông qua đi, và bạn nhìn lại đống đổ nát mà mình vừa tạo ra. Bạn hối hận. Bạn tự trách mình sao lại phản ứng thái quá như vậy. Bạn xin lỗi, hứa sẽ kiểm soát tốt hơn, và bắt đầu nén lại từ đầu.</p>
+                    
+                    <p>Chu kỳ cứ thế lặp đi lặp lại: nén, nén, nén, rồi nổ. Nổ xong lại nén. Bạn tin rằng vấn đề nằm ở sự tức giận của mình, nên bạn cố gắng nén nó chặt hơn nữa.</p>
+                    
+                    <p>Nhưng vấn đề không nằm ở cơn giông. Vấn đề nằm ở những tháng ngày trời lặng trước đó, những ngày bạn nuốt ngược những điều đáng ra cần được nói.</p>
+                    
+                    <p>Mỗi lần bạn nén một cảm xúc, nó không biến mất. Nó đọng lại như nước trong bình kín, mỗi ngày thêm một ít, cho đến khi áp suất quá lớn. Cơ thể bạn biết điều đó trước khi bạn nhận ra: những đêm khó ngủ, những cơn đau đầu, những lần tim đập nhanh vô cớ, những trận cáu gắt với người không liên quan. Đó đều là tín hiệu. Nhưng bạn bỏ qua vì bạn nghĩ mình vẫn đang \"ổn\".</p>
+                    
+                    <p>Và cái giá đau lòng nhất là: những người thân của bạn, những người không làm gì sai, lại thường là người hứng chịu cơn giông. Chồng. Vợ. Con. Bạn bè. Họ ở đó đúng lúc áp suất quá lớn. Trong khi người thực sự vượt ranh giới của bạn thì không hề biết, vì bạn chưa bao giờ nói với họ.</p>
+                    
+                    <div class="result-quote">
+                        Sự tức giận của bạn không xấu. Nó là tín hiệu cho thấy ranh giới đang bị chạm đến. Nó đáng được lắng nghe, không đáng bị nhốt lại.
+                    </div>
+                    
+                    <p>Vấn đề là khi bạn nén quá lâu, tín hiệu nhỏ biến thành cơn bão lớn.</p>
+                    
+                    <p>Nên thay vì học cách nén giỏi hơn, có lẽ bạn cần học cách nói sớm hơn. Nói khi trời còn trong, khi mây chưa kịp kéo về, khi một câu nói nhẹ nhàng vẫn còn có thể giải quyết được vấn đề.</p>
+                    
+                    <div class="result-note">
+                        <p class="result-note-title">Trong buổi talk, hãy chú ý đến:</p>
+                        <p>Phần giải thích chuyện gì xảy ra trong cơ thể và tâm trí khi bạn nén cảm xúc, và những chia sẻ về cách nhận ra dấu hiệu sớm trước khi mọi thứ tích tụ quá nhiều.</p>
+                    </div>
+                `
+            },
+            D: {
+                title: "Đẽo cày giữa đường",
+                tagline: "Câu cửa miệng của bạn: \"Mình biết rồi, nhưng...\"",
+                content: `
+                    <p>Bạn đã đi xa hơn hầu hết mọi người trên hành trình này. Bạn không còn mơ hồ về ranh giới nữa. Bạn biết mình cần nó, biết mình xứng đáng được tôn trọng. Bạn đã đọc sách, nghe podcast, tham gia workshop. Bạn thậm chí đã thử đặt ranh giới.</p>
+                    
+                    <p>Và đó chính là chỗ khó nhất.</p>
+                    
+                    <p>Bạn nói rõ điều mình cần. Bạn giữ được vài ngày, có khi vài tuần. Bạn cảm thấy tự hào về bản thân. Rồi ai đó tỏ ra buồn. Hoặc giận. Hoặc thất vọng. Hoặc nói một câu khiến bạn tự hỏi: <strong>\"Mình có đang quá đáng không? Có phải mình đang ích kỷ không?\"</strong></p>
+                    
+                    <p>Và bạn lùi lại.</p>
+                    
+                    <p>Rồi bạn lại thử. Rồi lại lùi. Tiến một bước, lùi hai bước. Bạn biết mình cần đi về phía nào, nhưng cứ nghe ai nói gì lại ngả theo hướng đó. Như người đẽo cày giữa đường trong câu chuyện ngày xưa, cuối cùng không biết mình đang đẽo cái gì nữa.</p>
+                    
+                    <p>Sự dao động này khiến bạn mệt mỏi. Đôi khi còn mệt hơn cả những ngày bạn chưa biết gì về ranh giới. Ít nhất hồi đó bạn không phải đấu tranh với chính mình.</p>
+                    
+                    <p>Bạn sợ cả hai thứ cùng lúc: vừa sợ mất kết nối với người mình yêu, vừa sợ mất chính mình. Khi đặt ranh giới, bạn lo họ sẽ bỏ đi, lo mình trở thành người xấu trong mắt họ. Khi không đặt, bạn thấy mình yếu đuối, thấy mình đang phản bội những gì mình tin. Không có lựa chọn nào cảm thấy an toàn cả.</p>
+                    
+                    <p>Và mỗi lần bạn đặt ranh giới rồi lùi lại, bạn mất thêm một chút niềm tin vào chính mình. \"Tại sao mình biết mà vẫn không làm được?\" Câu hỏi đó lặp đi lặp lại và dẫn đến sự tự phán xét: bạn thấy mình yếu đuối, thiếu quyết tâm, không đủ mạnh mẽ.</p>
+                    
+                    <p>Nhưng đó không phải sự thật.</p>
+                    
+                    <p>Bạn đang ở giai đoạn khó nhất của hành trình. Não bộ bạn đang cố hình thành một con đường mới, trong khi con đường cũ đã mòn nhẵn sau bao nhiêu năm. Mỗi lần bạn chọn im lặng, chọn chiều theo, chọn gật đầu dù không muốn, con đường cũ lại được củng cố thêm. Nó trở thành bản năng, trở thành phản xạ tự động.</p>
+                    
+                    <p>Bây giờ bạn đang cố đi một con đường khác. Tất nhiên nó khó. Tất nhiên bạn vấp. Tất nhiên có lúc bạn quay lại con đường cũ vì nó quen thuộc hơn.</p>
+                    
+                    <div class="result-quote">
+                        Cảm giác khó chịu, tội lỗi, bất an khi đặt ranh giới là bình thường. Đó là dấu hiệu bạn đang thay đổi, không phải dấu hiệu bạn đang làm sai.
+                    </div>
+                    
+                    <p>Nên thay vì nhìn vào những lần bạn lùi, hãy nhìn vào những lần bạn đã tiến. Mỗi lần bạn giữ được ranh giới, dù chỉ một chút, dù không hoàn hảo, là một lần con đường mới được đào sâu thêm.</p>
+                    
+                    <p>Bạn đang đẽo cày giữa đường? Không sao cả. Ít nhất bạn đang cầm cái đục. Ít nhất bạn đang cố.</p>
+                    
+                    <div class="result-note">
+                        <p class="result-note-title">Trong buổi talk, hãy chú ý đến:</p>
+                        <p>Phần giải thích vì sao giai đoạn đầu đặt ranh giới luôn khó khăn nhất, và những chia sẻ thực tế về mối quan hệ đã tốt hơn sau khi giữ được ranh giới.</p>
+                    </div>
+                `
+            }
+        };
+
+        let currentQuestion = 0;
+        let answers = {};
+
+        function startTest() {
+            document.getElementById('introScreen').style.display = 'none';
+            document.getElementById('progressContainer').style.display = 'block';
+            renderQuestions();
+            showQuestion(0);
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = questions.map((q, index) => `
+                <div class="question-card" id="question-${index}">
+                    <div class="question-number">Câu ${q.id}</div>
+                    <div class="question-text">${q.text}</div>
+                    <div class="options">
+                        ${q.options.map(opt => `
+                            <div class="option" onclick="selectOption(${index}, '${opt.type}', this)">
+                                <span class="option-label">${opt.label}.</span> ${opt.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" onclick="prevQuestion()" ${index === 0 ? 'style="visibility:hidden"' : ''}>Quay lại</button>
+                        <button class="btn btn-primary" id="nextBtn-${index}" onclick="nextQuestion()" disabled>
+                            ${index === questions.length - 1 ? 'Xem kết quả' : 'Tiếp tục'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showQuestion(index) {
+            document.querySelectorAll('.question-card').forEach(card => card.classList.remove('active'));
+            document.getElementById(`question-${index}`).classList.add('active');
+            currentQuestion = index;
+            updateProgress();
+        }
+
+        function selectOption(questionIndex, type, element) {
+            const card = document.getElementById(`question-${questionIndex}`);
+            card.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            answers[questionIndex] = type;
+            document.getElementById(`nextBtn-${questionIndex}`).disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                showQuestion(currentQuestion + 1);
+            } else {
+                showResult();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                showQuestion(currentQuestion - 1);
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+        }
+
+        function showResult() {
+            // Count answers
+            const counts = { A: 0, B: 0, C: 0, D: 0 };
+            Object.values(answers).forEach(type => counts[type]++);
+            
+            // Find dominant type
+            let maxType = 'A';
+            let maxCount = 0;
+            for (const [type, count] of Object.entries(counts)) {
+                if (count > maxCount) {
+                    maxCount = count;
+                    maxType = type;
+                }
+            }
+
+            const result = results[maxType];
+            
+            document.getElementById('questionsContainer').innerHTML = '';
+            document.getElementById('progressContainer').style.display = 'none';
+            
+            document.getElementById('resultTitle').textContent = result.title;
+            document.getElementById('resultTagline').textContent = result.tagline;
+            document.getElementById('resultContent').innerHTML = result.content;
+            
+            document.getElementById('resultScreen').classList.add('active');
+            document.getElementById('footer').style.display = 'block';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            answers = {};
+            document.getElementById('resultScreen').classList.remove('active');
+            document.getElementById('footer').style.display = 'none';
+            document.getElementById('introScreen').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
